@@ -40,7 +40,7 @@ public abstract class BasePrinter {
     }
 
     public void send(byte[] data, int addWaitingTime) throws PrinterException {
-        if(!this.isConnected()) {
+        if (!this.isConnected()) {
             this.disconnect();
 
             throw new PrinterException(PrinterErrorCode.NOT_CONENCTED, "Printer not connected.");
@@ -50,7 +50,7 @@ public abstract class BasePrinter {
             this.outputStream.flush();
 
             int waitingTime = addWaitingTime + data.length / 16;
-            if(waitingTime > 0) {
+            if (waitingTime > 0) {
                 Thread.sleep(waitingTime);
             }
         } catch (IOException | InterruptedException e) {
@@ -61,7 +61,7 @@ public abstract class BasePrinter {
     }
 
     public byte[] read() throws PrinterException {
-        if(!this.isConnected()) {
+        if (!this.isConnected()) {
             this.disconnect();
 
             throw new PrinterException(PrinterErrorCode.NOT_CONENCTED, "Printer not connected.");
